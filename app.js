@@ -6,7 +6,22 @@ const options = {
             number:192,
             id: 'h3Id',
             cls: 'cross',
-            dynamicHTML: '<h1>Hello</h1>'
+            dynamicHTML: '<h1>Hello</h1>',
+            count: 4
+        }
+    },
+    methods:{
+        increment(){
+            this.count++
+            console.log(`counter increased to ${this.count}`)
+        },
+        incBy2(){
+            this.count+=2
+            console.log(`counter incresed to ${this.count}`)
+        },
+        showDate(){
+            const date = new Date()
+            return date.toUTCString()
         }
     }
 }

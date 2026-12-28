@@ -18,6 +18,12 @@
         <h3 v-bind:id="id">Some Text</h3> <!--Binding this to an id "id" -->
         <p>{{number+1}}</p>
         <div v-html="dynamicHTML"></div>
+        <h2>{{count}}</h2>
+        <button v-on:click="increment">Increase count by 1</button>
+        <button @click="incBy2">
+            Increase count by 2
+        </button>
+        <h2>{{appName}}:{{showDate()}}</h2>
     </div>
 </body>
 <script src="./app.js"></script>

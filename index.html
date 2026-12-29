@@ -40,9 +40,9 @@
         <input type="checkbox" v-model="agree">Agree?
         <button v-if="agree">Submit</button>
         <br>
-        <input type="checkbox" v-model="fruits" value="apple">Apple
-        <input type="checkbox" v-model="fruits" value="mango">Mango
-        <input type="checkbox" v-model="fruits" value="banana">Banana
+        <!-- <input type="checkbox" v-model="fruits" value="apple">Apple -->
+        <!-- <input type="checkbox" v-model="fruits" value="mango">Mango
+        <input type="checkbox" v-model="fruits" value="banana">Banana -->
         <br> <br><br><br>
         <select v-model="country">
             <option value="IN">India</option>
@@ -56,6 +56,23 @@
             <option value="US">US</option>
         </select>
         <h3>{{travel}}</h3>
+
+        <!--Methods with arguments-->
+        <!--
+        methods:{
+            showMessage(msg,event){
+                alert(msg)    
+            }
+        }
+        v-on:click="showMessage('hello',$event)"
+        -->
+
+        <input type="number" v-model="num">
+        <button @click="multiplier(1,$event)">x1</button>
+        <button @click="multiplier(2,$event)">x2</button>
+        <button @click="multiplier(3,$event)">x3</button>
+        <button @click="multiplier(4,$event)">x4</button>
+        <h3>{{total}}</h3>
     </div>
 </body>
 <script src="./app.js"></script>

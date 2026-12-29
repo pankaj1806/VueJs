@@ -20,7 +20,9 @@ const options = {
             name:'',
             agree:false,
             country:"",
-            travel:[]
+            travel:[],
+            num : 342,
+            total : null
         }
     },
     methods:{
@@ -39,6 +41,11 @@ const options = {
         usersCount(){
             this.users++
             console.log(`users count increased to ${this.users}`)
+        },
+        multiplier(m,event){
+            this.total = this.num*m
+            console.log(`total is updated to ${this.total}`)
+            console.log(event)
         }
     }
 }

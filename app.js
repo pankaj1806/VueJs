@@ -7,7 +7,16 @@ const options = {
             id: 'h3Id',
             cls: 'cross',
             dynamicHTML: '<h1>Hello</h1>',
-            count: 4
+            count: 4,
+            items : [
+                'apple','mango','banana'
+            ],
+            person : {
+                name: "Tansh",
+                age: 21
+            },
+            showName : true,
+            users:0
         }
     },
     methods:{
@@ -22,6 +31,10 @@ const options = {
         showDate(){
             const date = new Date()
             return date.toUTCString()
+        },
+        usersCount(){
+            this.users++
+            console.log(`users count increased to ${this.users}`)
         }
     }
 }

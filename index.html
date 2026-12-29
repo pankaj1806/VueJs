@@ -24,6 +24,15 @@
             Increase count by 2
         </button>
         <h2>{{appName}}:{{showDate()}}</h2>
+        <div v-for="item in items">{{item}}</div>
+        <div v-for="(value,key) in person" v-if="showName">
+            <h3>{{key}} is {{value}}</h3>
+        </div>
+        <button @click="showName=!showName">Person info show/hide</button>
+        <h2 v-if="users===0">No Users Registered</h2>
+        <h2 v-else-if="users==1">First user registered</h2>
+        <h2 v-else>Users are increasing</h2>
+        <button @click="usersCount">Increase user count by 1</button>
     </div>
 </body>
 <script src="./app.js"></script>

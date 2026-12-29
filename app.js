@@ -26,7 +26,8 @@ const options = {
             a:0,
             b:0,
             lname:'',
-            secCounter : 0
+            secCounter : 0,
+            fruits : ["mango",'banana','apple','kiwi','litchi']
         }
     },
     methods:{
@@ -54,21 +55,45 @@ const options = {
         submit(){
             console.log(this.a+this.b)
         },
-        secCountInc(){
-            this.secCounter++
-            if (this.secCounter == 12) {
-                app.unmount()
-            }
+        // secCountInc(){
+        //     this.secCounter++
+        //     if (this.secCounter == 12) {
+        //         app.unmount()
+        //     }
+        // }
+        removeFruit(){
+            this.fruits.pop()
+            // console.log(this.fruits)
         }
     },
+    computed:{
+        //a computed getter
+        //computed peroperty are cached => only changed when "dependency" changed
+        isEmpty(){
+            return this.fruits.length == 0 ? true : false
+        }
+    },
+
+    //WATCHERS
+    watch: {
+        //should match property name in data
+        //only watch whatever is defined in data
+    fruits: {
+        handler(newValue, oldValue) {
+            console.log('Fruits changed')
+            console.log(newValue)
+        },
+        deep: true
+    }
+},
     created(){
         console.log('Created')
     },
     mounted(){
-        console.log("mounted")
-        setInterval(() => {
-            this.secCountInc()
-        },1000)
+        // console.log("mounted")
+        // setInterval(() => {
+        //     this.secCountInc()
+        // },1000)
     },
     updated(){
         console.log('updated')

@@ -109,8 +109,21 @@
 
         -->
 
-        <h3>{{secCounter}}</h3>
+        <!-- <h3>{{secCounter}}</h3> -->
 
+
+        <!-- WATCHERS & Computed Properties -->
+        <div v-if="!isEmpty">
+            <ul>
+                <li v-for="fruit in fruits">{{fruit}}</li>
+            </ul>
+            <button @click="removeFruit">
+                Remove {{fruits[fruits.length-1]}}
+            </button>
+        </div>
+        <div v-else>
+            <h2>The fruit list is empty</h2>
+        </div>
     </div>
 </body>
 <script src="./app.js"></script>

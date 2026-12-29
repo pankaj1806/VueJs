@@ -25,7 +25,8 @@ const options = {
             total : null,
             a:0,
             b:0,
-            lname:''
+            lname:'',
+            secCounter : 0
         }
     },
     methods:{
@@ -52,7 +53,28 @@ const options = {
         },
         submit(){
             console.log(this.a+this.b)
+        },
+        secCountInc(){
+            this.secCounter++
+            if (this.secCounter == 12) {
+                app.unmount()
+            }
         }
+    },
+    created(){
+        console.log('Created')
+    },
+    mounted(){
+        console.log("mounted")
+        setInterval(() => {
+            this.secCountInc()
+        },1000)
+    },
+    updated(){
+        console.log('updated')
+    },
+    unmounted(){
+        console.log('unmounted')
     }
 }
 

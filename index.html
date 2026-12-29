@@ -12,7 +12,7 @@
     </style>
 </head>
 <body>
-    <h1>App</h1>
+    <!-- <h1>App</h1> -->
     <div id="app">
         <h2 v-once v-bind:class="cls">{{appName.split('').reverse().join('')}}</h2>    <!-- cant change by vm.appName = "app" -->
         <h3 v-bind:id="id">Some Text</h3> <!--Binding this to an id "id" -->
@@ -97,6 +97,19 @@
 
         <input type="text" v-model.lazy="lname">
         <h3>|{{lname}}|</h3>
+
+        <!--  LIFECYCLE HOOKS
+            Created => When the component is created in Javascript
+
+            Mounted => When the component is mounted to DOM
+
+            Updated => When the component is re-rendered in DOM
+
+            Unmounted => When the component is removed from DOM
+
+        -->
+
+        <h3>{{secCounter}}</h3>
 
     </div>
 </body>

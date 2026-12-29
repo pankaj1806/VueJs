@@ -73,6 +73,31 @@
         <button @click="multiplier(3,$event)">x3</button>
         <button @click="multiplier(4,$event)">x4</button>
         <h3>{{total}}</h3>
+
+        <!--Modifiers in VueJS
+            v-model.trim => remove whitespaces
+            v-model.number => convert to no.
+            v-model.lazy => event starts after we stop typing
+            v-on:submit.prevent => to stop submitting or relaoding of form
+            @click.once => only works for first click
+            @click.right => only works if we press the right mouse key
+            @keyup.enter => only works if the "enter" key is pressed
+
+            //Modifiers Chaining
+            v-model.trim.lazy
+            @click.right.once
+
+        -->
+
+        <input type="number" v-model="a"> <br> <br>
+        <input type="number" v-model="b"> <br><br>
+        <h3>{{this.a+this.b}}</h3>
+        <button @click="submit">Get Result</button>
+        <br><br><br>
+
+        <input type="text" v-model.lazy="lname">
+        <h3>|{{lname}}|</h3>
+
     </div>
 </body>
 <script src="./app.js"></script>

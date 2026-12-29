@@ -22,7 +22,10 @@ const options = {
             country:"",
             travel:[],
             num : 342,
-            total : null
+            total : null,
+            a:0,
+            b:0,
+            lname:''
         }
     },
     methods:{
@@ -46,6 +49,9 @@ const options = {
             this.total = this.num*m
             console.log(`total is updated to ${this.total}`)
             console.log(event)
+        },
+        submit(){
+            console.log(this.a+this.b)
         }
     }
 }

@@ -16,7 +16,11 @@ const options = {
                 age: 21
             },
             showName : true,
-            users:0
+            users:0,
+            name:'',
+            agree:false,
+            country:"",
+            travel:[]
         }
     },
     methods:{

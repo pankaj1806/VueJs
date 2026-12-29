@@ -32,7 +32,30 @@
         <h2 v-if="users===0">No Users Registered</h2>
         <h2 v-else-if="users==1">First user registered</h2>
         <h2 v-else>Users are increasing</h2>
-        <button @click="usersCount">Increase user count by 1</button>
+        <button @click="usersCount">Increase user count by 1</button> <br><br><br>
+        <input type="text" v-model="name">
+
+        <!--v-model used for two way binding of this input field to the name. If we change name the input changed and if we change input the name change-->
+        <br>
+        <input type="checkbox" v-model="agree">Agree?
+        <button v-if="agree">Submit</button>
+        <br>
+        <input type="checkbox" v-model="fruits" value="apple">Apple
+        <input type="checkbox" v-model="fruits" value="mango">Mango
+        <input type="checkbox" v-model="fruits" value="banana">Banana
+        <br> <br><br><br>
+        <select v-model="country">
+            <option value="IN">India</option>
+            <option value="UK">UK</option>
+            <option value="US">US</option>
+        </select>
+
+        <select v-model="travel" multiple>
+            <option value="IN">India</option>
+            <option value="UK">UK</option>
+            <option value="US">US</option>
+        </select>
+        <h3>{{travel}}</h3>
     </div>
 </body>
 <script src="./app.js"></script>
